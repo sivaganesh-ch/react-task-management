@@ -1,38 +1,359 @@
-.App {
-  text-align: center;
+/* Global Vars */
+:root {
+  --primary-color: #4a90e2;
+  --primary-dark: #357abd;
+  --secondary-color: #50e3c2;
+  --bg-color: #f4f7f6;
+  --card-bg: #ffffff;
+  --text-dark: #333333;
+  --text-light: #777777;
+  --danger: #e74c3c;
+  --success: #2ecc71;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Layout Containers */
+.app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: var(--card-bg);
+  padding: 15px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dashboard-content.single-col {
+  display: block;
+}
+
+/* Auth / Login */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.login-card {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+  /* Fix overflow */
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  padding: 10px 20px;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  width: 100%;
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: #fff;
+  font-weight: bold;
+}
+
+.btn-logout {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 1px solid #ddd;
+}
+
+.btn-logout:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-complete {
+  background-color: var(--success);
+  color: white;
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* Cards & Lists */
+.card-base {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.task-form-card {
+  /* .card-base styles */
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  /* specific styles */
+  margin-bottom: 20px;
+}
+
+.task-card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: var(--radius);
+  border: 1px solid #eee;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  cursor: grab;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card.dragging {
+  transform: scale(1.02);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.task-card.completed {
+  background-color: #f9f9f9;
+  border-left: 5px solid var(--success);
+  opacity: 0.8;
+}
+
+.user-drop-zone {
+  background: white;
+  padding: 15px;
+  border-radius: var(--radius);
+  border: 2px dashed #ddd;
+  /* User explicit drop zone feel */
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.user-drop-zone.highlight {
+  background-color: #e3f2fd;
+  border-color: var(--primary-color);
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.user-avatar {
+  background-color: var(--primary-color);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-weight: bold;
+  margin-right: 15px;
 }
 
-.App-link {
-  color: #61dafb;
+.task-count {
+  margin-left: auto;
+  background: #eee;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Sidebar / Grid Layouts */
+.user-grid {
+  /* Using flexbox for responsiveness */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* User cards should take up half width on Desktop roughly */
+.user-drop-zone {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+.task-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.task-grid .task-card {
+  flex: 1 1 300px;
+  /* grow, shrink, basis */
+}
+
+.scrollable {
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Status Badges */
+.status-badge {
+  font-size: 0.8em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.status-pending {
+  background-color: #fff3e0;
+  color: #e67e22;
+}
+
+.status-completed {
+  background-color: #e8f5e9;
+  color: #2ecc71;
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.task-header h4 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-content {
+    grid-template-columns: 1fr;
   }
+
+  .login-card {
+    margin: 20px;
+  }
+
+  /* Stack everything on mobile */
+  .user-grid,
+  .task-grid {
+    flex-direction: column;
+  }
+}
+
+/* Notifications */
+.notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification-toast {
+  background: #ffffff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  min-width: 250px;
+  animation: slideIn 0.3s ease-out;
+  border-left: 5px solid #ccc;
+  font-size: 14px;
+}
+
+.notification-toast.success {
+  border-left-color: var(--success, #2ecc71);
+}
+
+.notification-toast.error {
+  border-left-color: var(--danger, #e74c3c);
+}
+
+.notification-toast.info {
+  border-left-color: var(--primary-color, #4a90e2);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
   to {
-    transform: rotate(360deg);
+    transform: translateX(0);
+    opacity: 1;
   }
 }
